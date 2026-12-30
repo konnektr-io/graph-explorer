@@ -4,7 +4,7 @@ allowBuilds:
   browser-tabs-lock: true
   esbuild: true
 minimumReleaseAgeExclude:
-  - dompurify@3.4.13
+  - dompurify@3.5.2
 onlyBuiltDependencies:
   - '@swc/core'
   - '@tailwindcss/oxide'
@@ -14,26 +14,35 @@ onlyBuiltDependencies:
 # Security floors for transitive dependencies flagged by Dependabot (issue #8).
 # These packages are not direct dependencies; the versions below are the first
 # patched releases within the major line their parents already depend on, so no
-# breaking change is forced on the dependency tree.
+# breaking change is forced on the dependency tree. The ranges are bounded to
+# that major line (^) — an open-ended ">=" would let a later major be picked up.
 #
 # Remove an entry once every parent resolves to a patched version on its own.
 overrides:
-  # monaco-editor pins dompurify exactly (0.56.0 -> 3.4.8); 3.4.13 is the latest
-  # patched release in the 3.x line and closes the remaining XSS/mXSS advisories.
-  dompurify: '>=3.4.13'
+  # monaco-editor pins dompurify exactly; 3.5.0 closes the SAFE_FOR_TEMPLATES
+  # bypass advisories (GHSA-hrxw-jjj6-2g2j).
+  dompurify: '^3.5.0'
   # ReDoS / prototype-pollution floors. Both major lines are present in the tree.
-  brace-expansion@1: '>=1.1.18'
-  brace-expansion@2: '>=2.1.4'
-  minimatch@3: '>=3.1.4'
-  minimatch@9: '>=9.0.9'
-  picomatch@2: '>=2.3.2'
-  picomatch@4: '>=4.0.5'
-  js-yaml: '>=4.3.1'
-  lodash: '>=4.18.1'
-  ajv@6: '>=6.15.0'
-  flatted: '>=3.4.4'
-  follow-redirects: '>=1.16.0'
-  ws: '>=8.21.1'
-  postcss: '>=8.5.25'
-  rollup: '>=4.62.4'
-  tar: '>=7.5.22'
+  brace-expansion@1: '^1.1.21'
+  brace-expansion@2: '^2.1.4'
+  minimatch@3: '^3.1.4'
+  minimatch@9: '^9.0.9'
+  # minimatch 10.x has no patched release for GHSA-c859-jr93-m5j4; the fix is
+  # only in 11.0.8+, so this floor deliberately crosses the major.
+  minimatch@10: '^11.0.8'
+  picomatch@2: '^2.3.2'
+  picomatch@4: '^4.0.5'
+  js-yaml: '^4.3.2'
+  lodash: '^4.18.1'
+  ajv@6: '^6.15.0'
+  flatted: '^3.4.4'
+  follow-redirects: '^1.16.2'
+  cross-spawn: '^7.1.1'
+  nanoid@3: '^3.3.18'
+  source-map-js: '^1.2.2'
+  ws: '^8.23.0'
+  postcss: '^8.5.25'
+  rollup: '^4.62.4'
+  tar: '^7.5.22'
+  parse5: '^8.1.1'
+  semver: '^7.8.6'
